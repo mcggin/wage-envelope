@@ -4,11 +4,24 @@
 
 [봉투 뜯기](https://wage-envelope.vercel.app/) · [1분 시연](https://wage-envelope.vercel.app/demo) · [자료와 근거](https://wage-envelope.vercel.app/about) · [신고 전 준비표 바로 열기](https://wage-envelope.vercel.app/guide/start)
 
-[![노란 월급봉투와 연필. 밀린 월급, 첫마디는 이렇게.](public/share/poster.png)](https://wage-envelope.vercel.app/demo)
+| 봉투를 엽니다 | 내 상황을 고릅니다 | 한 문장씩 읽습니다 |
+| --- | --- | --- |
+| ![월급봉투 절취선과 1350 표기가 나온 답변 수](docs/screens/envelope.jpg) | ![퇴직함과 두 달을 선택한 첫 통화 준비표](docs/screens/select.jpg) | ![실제 전화가 걸리지 않는 읽기 연습](docs/screens/read.jpg) |
 
 > “안녕하세요. 퇴직했는데 두 달 치 임금을 받지 못했습니다. 일한 곳을 담당하는 노동관서와 임금체불 진정에 필요한 자료를 알려 주시겠어요?”
 
 퇴직 후 두 달 치 급여가 들어오지 않은 상황을 예로 들었습니다. 이름이나 회사를 입력할 필요가 없습니다. 봉투의 절취선을 밀거나 누르면 됩니다. 급한 경우 첫 화면 아래의 전화와 노동포털 링크를 바로 쓸 수 있습니다.
+
+## 로컬에서 바로 실행
+
+Node.js 22 이상을 권장합니다. 설치 후 API 키 없이도 저장한 요약으로 모든 준비 기능을 사용할 수 있습니다.
+
+```sh
+npm ci
+npm run dev
+```
+
+[http://localhost:3000](http://localhost:3000)을 엽니다. 배포용으로는 `npm run build` 후 `npm start`를 실행합니다. 별도 DB는 필요 없습니다.
 
 ## ‘진정’이라는 말 다음에 필요한 것
 
@@ -28,16 +41,11 @@
 
 한 문장씩 읽어 보고, 자료를 체크해 준비표를 PNG로 받거나 통화 대본을 복사할 수 있습니다. 전화를 나중에 걸려면 휴일과 점심시간을 피한 10분을 ‘전화할 일’로 저장할 수 있습니다. 파일을 직접 캘린더에 추가해야 합니다. 실제 예약과 신고는 각각 공식 기관에서 진행하세요.
 
-## 로컬 실행
+통화 뒤에는 ‘다시 전화하기’ 등 다음에 할 일을 골라 한 장에 남길 수 있습니다. 실제로 진정을 접수하거나 확인서를 받았다면 이미 고른 재직 상황과 기간을 유지하면서 다음 준비표를 펼칠 수 있습니다.
 
-Node.js 22 이상을 권장합니다. 설치 후 API 키 없이도 저장한 요약으로 모든 준비 기능을 사용할 수 있습니다.
+[휴대폰에서 보는 자료 체크와 저장](docs/screens/checklist.jpg) · [데스크톱에서 보는 확인서와 통화 일정](docs/screens/desktop.jpg)
 
-```sh
-npm ci
-npm run dev
-```
-
-[http://localhost:3000](http://localhost:3000)을 엽니다. 배포용으로는 `npm run build` 후 `npm start`를 실행합니다. 별도 DB는 필요 없습니다.
+## 개발 및 검증
 
 ### 주간 데이터 연결
 
@@ -56,7 +64,7 @@ GET /questions/unpaid-wages-labor-law-firms/results?language=ko
 - 빈 응답, API 장애, 시간 초과, 주 불일치 때는 사유와 사용 중인 측정 주를 표시하고 저장한 자료로 계속 동작합니다.
 - 저장소의 요약을 직접 갱신하려면 환경 변수가 설정된 셸에서 `npm run data:refresh`를 실행합니다. 파일에만 키가 있다면 `node --env-file=.env.local --import tsx scripts/refresh.ts`를 사용합니다. 두 질문의 검증이 모두 끝난 뒤 한 번에 교체합니다.
 
-## 검증
+### 검사 실행
 
 ```sh
 npm run check

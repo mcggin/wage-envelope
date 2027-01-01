@@ -10,6 +10,7 @@ export async function drawNote(
   q: QuestionId,
   week: string,
   topic: string,
+  plan?: string,
 ) {
   await Promise.allSettled([
     document.fonts.load('740 20px LetterSans'),
@@ -97,6 +98,13 @@ export async function drawNote(
     }
     line(item, 36, 650, ink, margin + 58)
     y += 63
+  }
+  if (plan) {
+    rule()
+    line('통화 뒤 할 일', 34, 800, red)
+    y += 65
+    wrap(plan, 39, 720)
+    y += 10
   }
   rule()
   wrap(g.note, 32, 530, ash)

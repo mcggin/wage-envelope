@@ -2101,3 +2101,77 @@ ol.serviceList li {
   color: var(--light);
   background: #364947;
 }
+
+.afterCall {
+  margin-top: 18px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+  font-size: 15px;
+}
+.afterCall summary {
+  font-weight: 700;
+  padding: 9px 0;
+  line-height: 1.5;
+}
+.afterCall p {
+  font-size: 14px;
+  margin: 2px 0 13px;
+  color: var(--muted);
+}
+.planChoices,
+.planLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.planChoices button {
+  border: 1px solid #b5b5a6;
+  background: var(--light);
+  padding: 8px 11px;
+  border-radius: 5px;
+  min-height: 42px;
+  font-weight: 640;
+}
+.planChoices button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: white;
+}
+.planLinks {
+  gap: 5px 18px;
+  margin-top: 10px;
+}
+.planLinks .under {
+  min-height: 39px;
+  padding: 9px 1px;
+  color: var(--red);
+  font-weight: 690;
+  font-size: 14px;
+}
+.continue {
+  display: flex;
+  gap: 4px 12px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0 6px;
+  font-size: 15px;
+  font-weight: 620;
+}
+.continue span {
+  font-weight: 760;
+  color: var(--red);
+}
+.contact {
+  scroll-margin-top: 80px;
+}
+@media print {
+  .afterCall {
+    display: none !important;
+  }
+}

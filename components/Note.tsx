@@ -18,6 +18,7 @@ import { links } from '../lib/sources'
 import { TimeSlip } from './TimeSlip'
 import { Practice } from './Practice'
 import { Phone, Arrow, Clip } from './Art'
+import { AfterCall, plans, type Plan } from './AfterCall'
 
 type Props = {
   q: QuestionId
@@ -29,6 +30,8 @@ type Props = {
 export default function Note({ q, week, first, back, switchQ, service, focus }: Props) {
   const [choice, set] = useState<Choice>({ ...initial, topic: first })
   const [checks, check] = useState<string[]>([])
+  const [plan, choosePlan] = useState<Plan>()
+  const sheet = useRef<HTMLElement>(null)
   const [feedback, write] = useState('')
   const [saving, busy] = useState(false)
   const [link, offer] = useState('')
@@ -46,7 +49,27 @@ export default function Note({ q, week, first, back, switchQ, service, focus }: 
   }
   function update(c: Partial<Choice>) {
     clean()
+    if (c.topic && c.topic !== choice.topic) choosePlan(undefined)
     set({ ...choice, ...c })
+  }
+  function show(where: 'time' | 'list' | 'sheet' | 'extra') {
+    requestAnimationFrame(() => {
+      const el = sheet.current
+      if (!el) return
+      const time = el.querySelector('details.when')
+      if (where === 'time' && time instanceof HTMLDetailsElement) time.open = true
+      const selector =
+        where === 'time' && time
+          ? '.when summary'
+          : where === 'list'
+            ? '.checklist input'
+            : where === 'extra'
+              ? '.rehearse'
+              : '.contact'
+      const target = el.querySelector<HTMLElement>(selector)
+      target?.focus({ preventScroll: true })
+      target?.scrollIntoView({ block: where === 'sheet' ? 'start' : 'center', behavior: 'instant' })
+    })
   }
   const transcript = guide.line + '\n' + guide.extra
   async function copy() {
@@ -65,7 +88,14 @@ export default function Note({ q, week, first, back, switchQ, service, focus }: 
     busy(true)
     try {
       const { drawNote } = await import('../lib/draw')
-      const data = await drawNote(guide, checks, q, week.data.week, topics[choice.topic])
+      const data = await drawNote(
+        guide,
+        checks,
+        q,
+        week.data.week,
+        topics[choice.topic],
+        plan ? plans[plan] : undefined,
+      )
       offer(data)
       saveDialog.current?.showModal()
     } catch {
@@ -129,7 +159,7 @@ export default function Note({ q, week, first, back, switchQ, service, focus }: 
         <small className="privacy">선택은 이 화면에만 남아요. 이름과 회사명은 받지 않아요.</small>
       </div>
 
-      <section className="sheet" aria-label="내 통화 메모">
+      <section className="sheet" ref={sheet} aria-label="내 통화 메모">
         <Clip />
         <div className="stubTop">
           <span>개인용 상담 메모</span>
@@ -207,6 +237,23 @@ export default function Note({ q, week, first, back, switchQ, service, focus }: 
               임금체불 진정서 보기 ↗
             </a>
           )}
+          <AfterCall
+            key={choice.topic}
+            topic={choice.topic}
+            plan={plan}
+            action={guide.action}
+            choose={(p) => {
+              clean()
+              choosePlan(p)
+            }}
+            save={save}
+            busy={saving}
+            change={(topic) => {
+              update({ topic })
+              show('sheet')
+            }}
+            show={show}
+          />
         </div>
       </section>
 
@@ -265,6 +312,7 @@ export default function Note({ q, week, first, back, switchQ, service, focus }: 
             onClick={() => {
               clean()
               switchQ()
+              show('extra')
             }}
           >
             {questions[q === 'lawyer' ? 'labor' : 'lawyer'].short} 추천 질문으로 바꾸기 <Arrow />
@@ -327,7 +375,7 @@ export default function Note({ q, week, first, back, switchQ, service, focus }: 
             >
               준비표 PNG 내려받기 ↓
             </a>
-            <p>저장이 안 되면 그림을 길게 누르세요. 선택한 내용과 자료 체크가 포함됩니다.</p>
+            <p>저장이 안 되면 그림을 길게 누르세요. 선택한 상황, 자료 체크와 할 일이 포함됩니다.</p>
             <img alt="전화 대본과 준비물 체크를 담은 개인용 준비표" src={link} />
           </div>
         )}

@@ -189,7 +189,10 @@ async function run() {
       if (width === 360 || width === 1280) {
         await p.locator('.checklist input').first().check()
         assert.equal(await p.locator('.checkHeading span').innerText(), '1 / 3')
-        await p.locator('.sheetButtons button').last().click()
+        await p.locator('.afterCall summary').click()
+        await p.locator('.planChoices button').first().click()
+        assert.ok((await p.locator('.afterCall summary').innerText()).includes('다시 전화하기'))
+        await p.locator('.planLinks button').last().click()
         await p.locator('.saved img').waitFor()
         const dims = await p.locator('.saved img').evaluate(async (el: HTMLImageElement) => {
           await el.decode()
@@ -205,7 +208,8 @@ async function run() {
         assert.equal(await image.failure(), null)
         await p.keyboard.press('Escape')
         if (await p.locator('.when').count()) {
-          await p.locator('.when summary').click()
+          await p.locator('.planLinks button').first().click()
+          await p.locator('.when[open]').waitFor()
           await p.locator('.pref button').last().click()
           assert.match(await p.locator('.when summary b').innerText(), /1[3-7]:[0-5]0/)
           const [event] = await Promise.all([p.waitForEvent('download'), p.locator('.cal').click()])
@@ -218,6 +222,15 @@ async function run() {
               !/임금|체불|상담|LOCATION:|DESCRIPTION:/.test(text),
           )
         }
+      }
+      if (width === 360 || width === 1280) {
+        await p.locator('.continue').click()
+        assert.equal(await p.locator('.stubTop b').innerText(), '진정 접수 후')
+        assert.equal(await p.locator('select').first().inputValue(), 'left')
+        assert.ok(!(await p.locator('.afterCall summary').innerText()).includes('다시 전화하기'))
+        await p.locator('.afterCall summary').click()
+        await p.locator('.continue').click()
+        assert.equal(await p.locator('.dial strong').innerText(), '1588-0075')
       }
       assert.equal(await p.evaluate(() => localStorage.length + sessionStorage.length), 0)
       await p.locator('.reset').click()
