@@ -1,0 +1,10 @@
+.env*
+*.log
+.git
+docs
+.cache
+coverage
+.next
+node_modules
+test-results
+*.tsbuildinfo

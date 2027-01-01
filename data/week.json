@@ -1,0 +1,108 @@
+{
+  "week": "2026-12-27",
+  "questions": {
+    "lawyer": {
+      "rows": [
+        {
+          "service": "Claude",
+          "found": [
+            "petition",
+            "laborPhone",
+            "legal",
+            "legalPhone",
+            "threshold"
+          ]
+        },
+        {
+          "service": "Gemini",
+          "found": [
+            "petition",
+            "legal",
+            "payment",
+            "certificate"
+          ]
+        },
+        {
+          "service": "ChatGPT",
+          "found": [
+            "petition"
+          ]
+        },
+        {
+          "service": "구글 AI 개요",
+          "found": [
+            "petition",
+            "payment"
+          ]
+        },
+        {
+          "service": "네이버 AI탭",
+          "found": [
+            "petition",
+            "legal"
+          ]
+        },
+        {
+          "service": "네이버 AI 브리핑",
+          "found": [
+            "petition",
+            "legal"
+          ]
+        }
+      ],
+      "skipped": 0
+    },
+    "labor": {
+      "rows": [
+        {
+          "service": "Claude",
+          "found": [
+            "petition",
+            "laborPhone",
+            "payment",
+            "certificate"
+          ]
+        },
+        {
+          "service": "Gemini",
+          "found": [
+            "petition",
+            "payment"
+          ]
+        },
+        {
+          "service": "ChatGPT",
+          "found": [
+            "petition",
+            "laborPhone",
+            "legal",
+            "legalPhone"
+          ]
+        },
+        {
+          "service": "구글 AI 개요",
+          "found": [
+            "petition",
+            "laborPhone",
+            "payment",
+            "certificate"
+          ]
+        },
+        {
+          "service": "네이버 AI탭",
+          "found": [
+            "petition",
+            "payment"
+          ]
+        },
+        {
+          "service": "네이버 AI 브리핑",
+          "found": [
+            "petition"
+          ]
+        }
+      ],
+      "skipped": 0
+    }
+  }
+}
